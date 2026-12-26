@@ -23,7 +23,9 @@ jobs:
 
       - name: Validate JavaScript syntax
         run: |
+          node --check studentone-v5.js
           node --check enhancements/studentone-enhancements.js
+          python3 -m py_compile scripts/update_content.py
 
       - name: Publish static site to gh-pages
         env:
