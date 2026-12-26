@@ -1260,7 +1260,7 @@ $("#notifySearch").addEventListener("input",renderOfficial);$("#paperSearch").ad
 /* StudentOne command-centre enhancement. No credentials or private keys belong in this file. */
 (function(){
 "use strict";
-const $=s=>document.querySelector(s), $=s=>[...document.querySelectorAll(s)];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeText=v=>String(v||"").trim().slice(0,3000);
 const key="studentone-upgrade-v1";
@@ -1518,12 +1518,13 @@ $("#forumList")?.addEventListener("click",async e=>{
 });
 
 /* Single-file build: service-worker registration is intentionally omitted. */
+})();
 </script>
 <script>
 /* StudentOne GK and Current Affairs module. Dated source links; no unverified live claims. */
 (function(){
 "use strict";
-const $=s=>document.querySelector(s),$=s=>[...document.querySelectorAll(s)];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const news=[
 
