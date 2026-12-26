@@ -33,10 +33,11 @@ for page in PAGES:
     try:
         parser=Links(); parser.feed(fetch(page))
         for title,href in parser.rows:
-            title=re.sub(r"\\s+"," ",title).strip()
+            title=" ".join(title.split())
             url=urljoin(page,href)
-            if len(title)<8 or not re.match(r"^https?://(?:www\\.)?jkssb\\.nic\\.in/",url,re.I): continue
-            url=re.sub(r"^http://","https://",url,flags=re.I)
+            host=url.split("/")[2].lower().removeprefix("www.") if "://" in url else ""
+            if len(title)<8 or host!="jkssb.nic.in": continue
+            url=url.replace("http://","https://",1)
             if not any(k in url.lower() for k in (".pdf","pdf","notice","advert","whatsnew","result","answer","calendar")) and page.endswith("Advertisement.html"): continue
             category="Advertisement" if any(k in title.lower() for k in ("advertisement","advert","recruitment")) else ("Exam / Answer key" if any(k in title.lower() for k in ("answer key","admit card","examination","exam","calendar")) else "Other updates")
             key=re.sub(r"[^a-z0-9]+","-",title.lower()).strip("-")[:90]
