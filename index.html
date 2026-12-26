@@ -1141,7 +1141,7 @@ function render(){
  stats()}
 function streak(){let n=0,d=today();if(!(st.mins[iso(d)]>0))d.setDate(d.getDate()-1);while(st.mins[iso(d)]>0){n++;d.setDate(d.getDate()-1)}return n}
 function stats(){const m=st.mins[iso(new Date())]||0;$("#sMin").textContent=m;$("#sStr").textContent=streak();$("#sSav").textContent=st.saved.length;$("#goalTxt").textContent=m+" / 100 min";$("#goalBar").style.width=Math.min(100,m)+"%"}
-function tab(id){$$(".view").forEach(v=>v.hidden=v.id!=="v-"+id);$$(".bot button").forEach(b=>b.classList.toggle("on",b.dataset.tab===id));window.scrollTo(0,0)}
+function tab(id){$$$(".view").forEach(v=>v.hidden=v.id!=="v-"+id);$$$(".bot button").forEach(b=>b.classList.toggle("on",b.dataset.tab===id));window.scrollTo(0,0)}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(t)tab(t.dataset.tab);
  const c=e.target.closest("[data-cat]");if(c){cat=c.dataset.cat;render()}
  const r=e.target.closest("[data-dr]");if(r){dr=r.dataset.dr;render()}
@@ -1203,7 +1203,7 @@ const SCH=[
 {n:"Aditya Birla Capital Scholarship for girls",l:[1,2],g:"F",p:1,u:"https://www.thehansindia.com/hans/young-hans/scholarships-1132752"},
 {n:"Browse every scheme on the National Scholarship Portal",l:[0,1,2,3],u:"https://scholarships.gov.in/"}];
 function tools(){
- $$("[data-sub]").forEach(b=>b.classList.toggle("on",b.dataset.sub===sub));$$(".sub").forEach(d=>d.hidden=d.id!=="t-"+sub);
+ $$$("[data-sub]").forEach(b=>b.classList.toggle("on",b.dataset.sub===sub));$$$(".sub").forEach(d=>d.hidden=d.id!=="t-"+sub);
  $("#exList").innerHTML=[...st.ex].sort((a,b)=>a.d<b.d?-1:1).map(e=>{const n=left(e.d);return `<div class="card dl"><div class="d ${n<0?"x":n<=14?"u":""}"><b>${n<0?"✓":n}</b><small>${n<0?"done":"days left"}</small></div><div class="t"><h3 style="margin:0">${esc(e.t)}</h3><p>${fmt(e.d)}</p></div><button class="star" data-delex="${e.id}" aria-label="Delete">✕</button></div>`}).join("")||`<p class="note">Add your exam to see the days left here and on Home.</p>`;
  const dn=(new Date().getDay()+6)%7,dn2=st.tasks.filter(t=>t.done).length;
  $("#plBar").style.width=(st.tasks.length?dn2/st.tasks.length*100:0)+"%";$("#plTxt").textContent=dn2+" of "+st.tasks.length+" done";
@@ -1280,17 +1280,17 @@ themeBtn.addEventListener("click",()=>{const next=document.documentElement.datas
 
 /* Stage switcher: explicit tags are used so unrelated content is not silently hidden. */
 let activeStage="all";
-function tagStageCards(){ $(".card").forEach(el=>{const t=(el.textContent||"").toLowerCase();const tags=[];if(/jkbose|cbse|class 9|class 10|class 11|class 12|school|ncert/.test(t))tags.push("school");if(/cuet|university|college|undergraduate|degree|cluster university|kashmir university/.test(t))tags.push("college");if(/jkssb|jkpsc|upsc|ssc|recruitment|competitive|nta/.test(t))tags.push("exam");if(tags.length)el.dataset.stageTags=tags.join(" ");});}
+function tagStageCards(){ $$(".card").forEach(el=>{const t=(el.textContent||"").toLowerCase();const tags=[];if(/jkbose|cbse|class 9|class 10|class 11|class 12|school|ncert/.test(t))tags.push("school");if(/cuet|university|college|undergraduate|degree|cluster university|kashmir university/.test(t))tags.push("college");if(/jkssb|jkpsc|upsc|ssc|recruitment|competitive|nta/.test(t))tags.push("exam");if(tags.length)el.dataset.stageTags=tags.join(" ");});}
 tagStageCards();
-$(".stage-pill").forEach(b=>b.addEventListener("click",()=>{activeStage=b.dataset.stage;$(".stage-pill").forEach(x=>x.classList.toggle("active",x===b));document.documentElement.dataset.stage=activeStage;$(".card[data-stage-tags]").forEach(x=>x.hidden=activeStage!=="all"&&!x.dataset.stageTags.split(" ").includes(activeStage));}));
+$$(".stage-pill").forEach(b=>b.addEventListener("click",()=>{activeStage=b.dataset.stage;$$(".stage-pill").forEach(x=>x.classList.toggle("active",x===b));document.documentElement.dataset.stage=activeStage;$$(".card[data-stage-tags]").forEach(x=>x.hidden=activeStage!=="all"&&!x.dataset.stageTags.split(" ").includes(activeStage));}));
 
 /* Global search across existing and new sections. */
 const search=$("#globalSearch"),results=$("#globalResults");
 function searchIndex(q){
  const terms=q.toLowerCase().split(/\s+/).filter(Boolean),items=[];
  const sources=[
-  ...$(".update-card").map(el=>({title:el.querySelector("h3")?.textContent||"Official update",desc:el.querySelector(".update-summary")?.textContent||"",tab:el.closest("#v-news")?"news":"notify",el})),
-  ...$("#v-papers .card, #v-academics .card").map(el=>({title:el.querySelector("h3,h2")?.textContent||"Study resource",desc:el.textContent.slice(0,180),tab:el.closest("#v-academics")?"academics":"papers",el})),
+  ...$$(".update-card").map(el=>({title:el.querySelector("h3")?.textContent||"Official update",desc:el.querySelector(".update-summary")?.textContent||"",tab:el.closest("#v-news")?"news":"notify",el})),
+  ...$$("#v-papers .card, #v-academics .card").map(el=>({title:el.querySelector("h3,h2")?.textContent||"Study resource",desc:el.textContent.slice(0,180),tab:el.closest("#v-academics")?"academics":"papers",el})),
   {title:"Scholarship finder",desc:"Find scholarship resources and eligibility links",tab:"more"},
   {title:"Photo and signature resizer",desc:"Resize exam application photo and signature",tab:"tools"},
   {title:"Local coaching directory",desc:"Compare coaching institutes in Jammu and Kashmir",tab:"coaching"}
@@ -1301,8 +1301,8 @@ function searchIndex(q){
 function drawSearch(){if(!search||!results)return;const q=search.value.trim();if(!q){results.hidden=true;return}const found=searchIndex(q);results.hidden=false;results.innerHTML=found.length?found.map((x,i)=>'<button class="search-result" type="button" data-result="'+i+'"><b>'+esc(x.title)+'</b><div class="note">'+esc(x.desc.slice(0,130))+'</div></button>').join(""):'<div class="empty-state">No matching resources. Try a shorter search.</div>';results._items=found}
 search?.addEventListener("input",drawSearch);
 results?.addEventListener("click",e=>{const b=e.target.closest("[data-result]");if(!b)return;const item=results._items?.[+b.dataset.result];if(item){if(typeof tab==="function")tab(item.tab);else document.querySelector('[data-tab="'+item.tab+'"]')?.click();if(item.el?.scrollIntoView)item.el.scrollIntoView({behavior:"smooth",block:"center"});results.hidden=true}});
-$("[data-search]").forEach(b=>b.addEventListener("click",()=>{if(search){search.value=b.dataset.search;drawSearch();search.focus()}}));
-$("[data-util-open]").forEach(b=>b.addEventListener("click",()=>{if(typeof tab==="function")tab("tools");document.querySelector('[data-util="photo"]')?.click()}));
+$$("[data-search]").forEach(b=>b.addEventListener("click",()=>{if(search){search.value=b.dataset.search;drawSearch();search.focus()}}));
+$$("[data-util-open]").forEach(b=>b.addEventListener("click",()=>{if(typeof tab==="function")tab("tools");document.querySelector('[data-util="photo"]')?.click()}));
 
 /* Syllabus tracker. Chapter titles are user-entered to avoid publishing invented syllabi. */
 function renderChapters(){const host=$("#chapterList");if(!host)return;host.innerHTML=data.chapters.length?data.chapters.map((c,i)=>'<label class="chapter-row"><input type="checkbox" data-chapter="'+i+'" '+(c.done?"checked":"")+'><span>'+esc(c.board+" · "+c.level+" · "+c.subject+" — "+c.name)+'</span><button type="button" class="btn o" data-remove-chapter="'+i+'">Remove</button></label>').join(""):'<p class="note">No chapters added. Enter chapters from your current official syllabus.</p>'}
@@ -1357,7 +1357,7 @@ const roadmaps={
  "grad":[["Higher study","Consider postgraduate degrees, professional courses and research pathways."],["Skill development","Build domain skills, digital competence, communication and demonstrable projects."],["Recruitment routes","Review JKSSB, JKPSC, UPSC, SSC and sector-specific notifications."],["Eligibility planning","Track age limits, qualifications, domicile rules, application windows and official corrigenda."]]
 };
 function drawRoadmap(id){const host=$("#roadmapView");if(!host)return;host.innerHTML=(roadmaps[id]||roadmaps["10"]).map((x,i)=>'<div class="road-step"><b>Step '+(i+1)+' · '+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>').join("")}
-$("[data-roadmap]").forEach(b=>b.addEventListener("click",()=>{$("[data-roadmap]").forEach(x=>x.classList.toggle("on",x===b));drawRoadmap(b.dataset.roadmap)}));drawRoadmap("10");
+$$("[data-roadmap]").forEach(b=>b.addEventListener("click",()=>{$$("[data-roadmap]").forEach(x=>x.classList.toggle("on",x===b));drawRoadmap(b.dataset.roadmap)}));drawRoadmap("10");
 
 /* Jammu & Kashmir coaching directory. Public directory data; no unsupported fees/faculty claims. */
 let instituteRows=[],compareIds=[];
@@ -1490,7 +1490,7 @@ $("#compressPdf")?.addEventListener("click",async()=>{
 $("#mergePdf")?.addEventListener("click",async()=>{const files=[...($("#pdfFiles")?.files||[])],status=$("#pdfStatus");if(files.length<2){status.textContent="Select at least two PDF files.";return}if(!window.PDFLib){status.textContent="PDF library could not load. Check your connection and retry.";return}try{const merged=await PDFLib.PDFDocument.create();for(const file of files){const src=await PDFLib.PDFDocument.load(await file.arrayBuffer());const pages=await merged.copyPages(src,src.getPageIndices());pages.forEach(p=>merged.addPage(p))}const bytes=await merged.save({useObjectStreams:true}),blob=new Blob([bytes],{type:"application/pdf"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="studentone-merged.pdf";a.click();status.textContent="Merged "+files.length+" PDFs · "+(blob.size/1024).toFixed(1)+" KB. Check your target portal's size limit.";setTimeout(()=>URL.revokeObjectURL(url),30000)}catch(e){status.textContent="Could not merge these PDFs. Check that each file is a valid, unencrypted PDF."}});
 
 /* Utilities panels */
-$("[data-util]").forEach(b=>b.addEventListener("click",()=>{$("[data-util]").forEach(x=>x.classList.toggle("on",x===b));$(".util-panel").forEach(x=>x.hidden=x.id!=="util-"+b.dataset.util)}));
+$$("[data-util]").forEach(b=>b.addEventListener("click",()=>{$$("[data-util]").forEach(x=>x.classList.toggle("on",x===b));$$(".util-panel").forEach(x=>x.hidden=x.id!=="util-"+b.dataset.util)}));
 
 /* Supabase forum. Requires forum schema from supabase/forum.sql and configured Auth. */
 async function loadForum(){
@@ -1566,8 +1566,8 @@ function renderNews(){const host=$("#gkNewsList");if(!host)return;const region=$
 function renderCapsule(){const c=capsules[topic];$("#gkCapsule").innerHTML='<h2>'+esc(c.title)+'</h2>'+c.facts.map(f=>'<div class="gk-fact"><b>'+esc(f[0])+'</b>'+esc(f[1])+'</div>').join("")+'<p class="note">Revision capsule. Verify legal and administrative facts against current primary sources.</p>'}
 function renderQuiz(){const q=questions[idx];answered=false;$("#gkQuiz").innerHTML='<div class="meta">QUESTION '+(idx+1)+' / '+questions.length+'</div><h3>'+esc(q.q)+'</h3>'+q.o.map((o,i)=>'<button class="gk-option" data-gkanswer="'+i+'">'+String.fromCharCode(65+i)+'. '+esc(o)+'</button>').join("")+'<p id="gkExplain" class="note"></p>';$("#gkScore").textContent='Question '+(idx+1)+' of '+questions.length+' · Score '+score}
 $("#gkRegion")?.addEventListener("change",renderNews);$("#gkCategory")?.addEventListener("change",renderNews);$("#gkSearch")?.addEventListener("input",renderNews);
-$("#gkTopicTabs")?.addEventListener("click",e=>{const b=e.target.closest("[data-gktopic]");if(!b)return;topic=b.dataset.gktopic;$("[data-gktopic]").forEach(x=>x.classList.toggle("on",x===b));renderCapsule()});
-$("#gkQuiz")?.addEventListener("click",e=>{const b=e.target.closest("[data-gkanswer]");if(!b||answered)return;answered=true;const q=questions[idx],pick=+b.dataset.gkanswer;$("[data-gkanswer]").forEach((x,i)=>{if(i===q.a)x.classList.add("correct");else if(i===pick)x.classList.add("wrong");x.disabled=true});if(pick===q.a)score++;$("#gkExplain").textContent=(pick===q.a?"Correct. ":"Incorrect. ")+q.e;$("#gkScore").textContent='Question '+(idx+1)+' of '+questions.length+' · Score '+score});
+$("#gkTopicTabs")?.addEventListener("click",e=>{const b=e.target.closest("[data-gktopic]");if(!b)return;topic=b.dataset.gktopic;$$("[data-gktopic]").forEach(x=>x.classList.toggle("on",x===b));renderCapsule()});
+$("#gkQuiz")?.addEventListener("click",e=>{const b=e.target.closest("[data-gkanswer]");if(!b||answered)return;answered=true;const q=questions[idx],pick=+b.dataset.gkanswer;$$("[data-gkanswer]").forEach((x,i)=>{if(i===q.a)x.classList.add("correct");else if(i===pick)x.classList.add("wrong");x.disabled=true});if(pick===q.a)score++;$("#gkExplain").textContent=(pick===q.a?"Correct. ":"Incorrect. ")+q.e;$("#gkScore").textContent='Question '+(idx+1)+' of '+questions.length+' · Score '+score});
 $("#gkNext")?.addEventListener("click",()=>{idx=(idx+1)%questions.length;if(idx===0)score=0;renderQuiz()});
 $("#gkRestart")?.addEventListener("click",()=>{idx=0;score=0;renderQuiz()});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-gk-jump]");if(b){if(typeof tab==="function")tab("gk");(b.dataset.gkJump==="quiz"?$("#gkQuiz"):$("#gkNewsList"))?.scrollIntoView({behavior:"smooth",block:"start"})}});
