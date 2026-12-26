@@ -2,50 +2,52 @@
 
 Developer: **Danish Mehr**
 
-StudentOne is a mobile-first student support platform. The main website is a static HTML application; the AI Tutor runs through a secure Vercel serverless function.
+StudentOne is a mobile-first student support platform for learners and examination aspirants, with particular attention to Jammu and Kashmir.
 
-## Deployment architecture
+## Hosting and operating model
 
-- **Frontend and AI API:** Vercel (recommended single deployment).
-- **Source control:** GitHub repository `DanishMehr/Student1`.
-- **AI provider:** OpenAI Responses API.
-- **Student data tools:** Local browser storage; backup files remain on the user's device.
-- **No Cloudflare Worker is required.**
+- **Hosting:** GitHub Pages; no paid hosting is required.
+- **Source repository:** `DanishMehr/Student1`.
+- **AI options:** An optional open-source model running locally in a compatible browser, plus a link to ChatGPT.
+- **Student data tools:** Browser-local storage. Backups remain on the user's device.
+- **No Claude, Cloudflare Worker, Vercel deployment, or OpenAI API key is required.**
 
-## Deploy StudentOne
+## Publish the website
 
-1. Sign in to Vercel using the GitHub account that owns `DanishMehr/Student1`.
-2. Select **Add New → Project** and import `DanishMehr/Student1`.
-3. Keep the project root at the repository root. Select **Other** if Vercel asks for a framework; leave the build command empty.
-4. Deploy. Vercel serves `index.html` and the `/api` serverless functions from this repository.
-5. Open the generated `.vercel.app` URL and test the site.
+The GitHub Actions workflow publishes the static website from the `main` branch to `gh-pages` whenever a commit is pushed to `main`.
 
-## Configure the OpenAI AI Tutor
+Website: https://danishmehr.github.io/Student1/
 
-1. Create an API key in the OpenAI Platform project for StudentOne. API usage is billed separately from a ChatGPT subscription.
-2. In Vercel, open the project **Settings → Environment Variables**.
-3. Add `OPENAI_API_KEY` with the API key as its value. Mark it sensitive/encrypted where the interface offers that option.
-4. Add `OPENAI_MODEL` with `gpt-4.1-mini` (or another model enabled for the API project).
-5. Add `SITE_ORIGINS` with the exact public website origins, comma-separated if required. Include the generated Vercel URL, e.g. `https://your-project.vercel.app`. The GitHub Pages origin `https://danishmehr.github.io` is included by default.
-6. Redeploy after changing environment variables.
-7. Open `https://your-project.vercel.app/api/health`; it should return JSON with `ok: true` and `configured: true`.
-8. Open the site, select AI Tutor and ask a test question.
+## AI Tutor: two access methods
 
-**Never** put the OpenAI API key in `index.html`, JavaScript, local storage, GitHub commits, or a public file. Do not share the key in chat.
+### 1. Free on-device AI
 
-## New local study tools
+1. Open StudentOne and select **AI Tutor**.
+2. Select **Enable free on-device AI**.
+3. Keep the page open while the AI library and model are downloaded.
+4. When the status indicates that the model is ready, ask a question.
 
-The enhancement module adds:
+The browser model uses WebLLM and the Qwen2.5 0.5B instruction model. Model files may require several hundred megabytes of storage and data. This feature requires a compatible browser with WebGPU and sufficient available memory. It may not work on every Android device. After the initial download, inference runs locally; prompts are not sent to an OpenAI API.
+
+### 2. ChatGPT
+
+Select **Open ChatGPT** to open https://chatgpt.com/ in a new tab or the ChatGPT app, depending on the device. Students can sign in with their existing ChatGPT account.
+
+This opens ChatGPT separately; it does not embed a ChatGPT conversation inside StudentOne or automatically transfer StudentOne chat history. A ChatGPT subscription does not provide an API key for third-party websites.
+
+## Limitations and verification
+
+- The on-device model does not perform live web searches. Use ChatGPT for current information and web research.
+- The local model's answers can be inaccurate. Verify recruitment notices, vacancies, eligibility, deadlines, results and examination dates against the issuing authority's official website.
+- Browser-local study records do not synchronise between devices unless the student exports and restores a backup.
+- StudentOne does not require paid AI API usage or a paid backend for the two AI access methods described above.
+
+## Local study tools
+
+The Study Insights module provides:
 - Study-session recording and consecutive-day streak statistics.
 - Weekly and cumulative study-minute summaries.
 - JSON export and restore of StudentOne-related browser data.
 - Adjustable text size.
 
-These tools store data only in the current browser. They do not synchronise across devices or create a cloud account.
-
-## Security and limitations
-
-- The AI endpoint validates input, checks allowed website origins, limits request size, and applies a lightweight per-instance request throttle. Serverless in-memory throttling is best-effort, not a substitute for a durable abuse-prevention service.
-- OpenAI API usage incurs separate charges. Set project budgets and monitor usage.
-- Do not use the AI Tutor as the authoritative source for recruitment or admission decisions. Verify notices, deadlines and eligibility with the issuing authority.
-- GitHub Pages can remain as a static fallback, but its origin does not host the `/api` functions. Use the Vercel deployment URL for the fully working AI Tutor.
+These tools store data only in the current browser.
