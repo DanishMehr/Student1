@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pages={home:"Overview",school:"JKBOSE & CBSE",jobs:"JKSSB & Careers",current:"Current Affairs",quiz:"Quiz Centre",tools:"Tools & Calculators",about:"About StudentOne"};
 function page(p){if(!pages[p])return;$$(".view").forEach(v=>v.classList.toggle("active",v.id==="page-"+p));$$("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p));$("#title").textContent=pages[p];scrollTo({top:0,behavior:"smooth"})}
-document.addEventListener("click",e=>{const p=e.target.closest("[data-page]");if(p){page(p.dataset.page);return}const a=e.target.closest("[data-action]");if(a)action(a.dataset.action);const t=e.target.closest("[data-current]");if(t){$$("[data-current]").forEach(x=>x.classList.toggle("active",x===t));renderCurrent(t.dataset.current)}const topic=e.target.closest("[data-topic]");if(topic){$("#quizTopic").value=topic.dataset.topic;page("quiz");}});
+document.addEventListener("click",e=>{const a=e.target.closest("[data-action]");if(a){action(a.dataset.action);return}const t=e.target.closest("[data-current]");if(t){$("[data-current]").forEach(x=>x.classList.toggle("active",x===t));renderCurrent(t.dataset.current);return}const topic=e.target.closest("[data-topic]");if(topic){$("#quizTopic").value=topic.dataset.topic;page("quiz");}});
 let data={notices:[],current:[]};
 const seedNotices=[{id:"jkssb-13-2026",title:"Advertisement Notification No. 13 of 2026",date:"24 December 2026",category:"Advertisement",department:"Various departments · UT / Divisional / District cadre",summary:"JKSSB advertisement covering 409 posts, including Junior Assistant and Junior Secretariat Assistant positions. The detailed post-wise distribution, qualifications, category allocation and conditions must be checked in the official 23-page advertisement.",pdf:"https://jkssb.nic.in/Pdf/ADVT_13OF2026_24122026.pdf",source:"https://www.jkssb.nic.in/Advertisement.html",sourceName:"JKSSB official Advertisement page",apply:"https://www.jkssb.nic.in/"}];
 const seedCurrent=[
@@ -68,12 +68,24 @@ function nextQ(){if(!activeQuiz)return;activeQuiz.index++;if(activeQuiz.index>=a
 function action(a){if(a==="search"){const q=$("#search").value.toLowerCase().trim();const res=[...seedNotices,...(data.notices||[])].filter(n=>(n.title+" "+n.summary).toLowerCase().includes(q));$("#searchResults").classList.remove("hidden");$("#searchResults").innerHTML=res.map(n=>'<button class="item" data-notice="'+esc(n.id)+'"><b>'+esc(n.title)+'</b><span>Read notice →</span></button>').join("")||'<div class="empty">No local match. Try JKSSB, Class 9, J&K or current affairs.</div>'}if(a==="startQuiz")makeQuiz();if(a==="nextQ")nextQ();if(a==="age"){const d=new Date($("#dob").value),c=new Date($("#cutoff").value);if(isNaN(d)||isNaN(c)||c<d){$("#ageResult").textContent="Enter valid dates.";return}let y=c.getFullYear()-d.getFullYear(),m=c.getMonth()-d.getMonth(),day=c.getDate()-d.getDate();if(day<0){m--;day+=new Date(c.getFullYear(),c.getMonth(),0).getDate()}if(m<0){y--;m+=12}$("#ageResult").textContent=y+" years, "+m+" months, "+day+" days."}if(a==="percentage"){const m=+$("#marks").value,t=+$("#total").value;$("#percentResult").textContent=t>0&&m>=0&&m<=t?(m/t*100).toFixed(2)+"%":"Enter valid marks and maximum marks."}if(a==="cgpa"){const n=+$("#cgpa").value;$("#cgpaResult").textContent=n>=0&&n<=10?(n*9.5).toFixed(2)+"% indicative only. Verify the applicable board formula.":"Enter CGPA between 0 and 10."}}
 $("#homeFeed").innerHTML=seedNotices.slice(0,1).map(n=>'<button class="item" data-notice="'+n.id+'"><span><b>'+esc(n.title)+'</b><small>'+n.date+' · '+n.department+'</small></span><span>Read →</span></button>').join("")+seedCurrent.slice(0,2).map(n=>'<article class="item"><span><b>'+esc(n.title)+'</b><small>'+esc(n.date)+' · '+esc(n.category)+'</small></span><button class="pill" data-page="current">Read →</button></article>').join("");
 async function load(){try{const r=await fetch("./data/live-notices.json?"+Date.now(),{cache:"no-store"});if(r.ok){const j=await r.json();data.notices=j.notices||[];data.current=j.current||[];$("#dataStatus").textContent="FEED UPDATED · "+(j.updated||"");$("#dataStatus").style.color="#8ee8d7"}}catch{$("#dataStatus").textContent="LOCAL CONTENT"}renderNotices();renderCurrent();subjects();$("#qCount").textContent=Q.length+"+"}
-// Defensive mobile navigation binding: handle taps before other delegated handlers.
+// Navigation uses a single capture-phase router. Stop the event before nested
+// cards or other delegated controls can consume it; resolve taps on child icons too.
 document.addEventListener("click",function(e){
-  const target=e.target instanceof Element?e.target.closest("[data-page]"):null;
-  if(!target)return;
+  const node=e.target;
+  const target=node && typeof node.closest==="function" ? node.closest("[data-page]") : null;
+  if(!target || !document.documentElement.contains(target)) return;
+  const destination=target.getAttribute("data-page");
+  if(!pages[destination]) return;
   e.preventDefault();
-  page(target.dataset.page);
+  e.stopImmediatePropagation();
+  page(destination);
 },true);
+// Also bind static navigation controls directly as a fallback for mobile webviews.
+$(".nav[data-page], .bottom [data-page], .card[data-page]").forEach(el=>{
+  el.addEventListener("click",function(e){
+    e.preventDefault();
+    page(el.getAttribute("data-page"));
+  });
+});
 load();
 })();
