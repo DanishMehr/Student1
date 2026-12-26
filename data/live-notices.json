@@ -1,5 +1,5 @@
 {
-  "updated": "26 December 2026",
+  "updated": "26 December 2026 · expanded source-verified feed",
   "notices": [
     {
       "id": "jkssb-13-2026",
@@ -76,6 +76,31 @@
       "source": "https://jkssb.nic.in/Whatsnew.html",
       "sourceName": "JKSSB official What's New page",
       "apply": "https://www.jkssb.nic.in/"
+    },
+    {
+      "id": "upsc-advt-16-2026",
+      "title": "UPSC Advertisement No. 16/2026 — direct recruitment by selection",
+      "date": "26 December 2026",
+      "category": "Advertisement",
+      "department": "Union Public Service Commission · Government of India",
+      "summary": "UPSC has published Advertisement No. 16/2026 for direct recruitment by selection. The official advertisement lists three Junior Scientific Officer (Psychology) vacancies in the Railway Board, Ministry of Railways.",
+      "details": "The official PDF states that the application window opens on 14 January 2027 and closes on 3 February 2027. This is a specialist post; candidates must consult the full advertisement for essential qualifications, experience, reservation, age limits and application instructions.",
+      "pdf": "https://www.upsc.gov.in/uploads/2026/12/AdvtNo-16-2026-Engl-241226.pdf",
+      "source": "https://www.upsc.gov.in/advertisements/",
+      "sourceName": "UPSC official advertisements page",
+      "apply": "https://upsconline.nic.in/"
+    },
+    {
+      "id": "upsc-advt-15-2026",
+      "title": "UPSC Advertisement No. 15/2026 — recruitment by selection",
+      "date": "11 December 2026",
+      "category": "Advertisement",
+      "department": "Union Public Service Commission · Government of India",
+      "summary": "The UPSC official advertisements index lists Advertisement No. 15/2026. Open the original notice to verify the posts, eligibility, vacancies and application status.",
+      "details": "The listing alone does not establish that applications remain open. Check the official advertisement and application portal for the closing date and current status.",
+      "source": "https://www.upsc.gov.in/advertisements/",
+      "sourceName": "UPSC official advertisements page",
+      "apply": "https://upsconline.nic.in/"
     }
   ],
   "current": [
@@ -114,6 +139,42 @@
       "body": "Advertisement Notification No. 13 of 2026 covers 409 posts across 11 departments and UT, Divisional and District cadres. The advertised application window is 5 January to 3 February 2027. Candidates should read the official notification for post-wise eligibility, category allocation, age limits and selection conditions.",
       "source": "https://jkssb.nic.in/Pdf/ADVT_13OF2026_24122026.pdf",
       "sourceName": "JKSSB · Advertisement Notification No. 13 of 2026"
+    },
+    {
+      "id": "ca-india-20261226-chiefsecretaries",
+      "date": "26–27 December 2026",
+      "category": "India",
+      "title": "Sixth National Conference of Chief Secretaries convenes in New Delhi",
+      "body": "The Prime Minister is chairing the sixth National Conference of Chief Secretaries on 26–27 December. The official agenda identifies four major themes: Viksit Rajya for Viksit Bharat @2047, mining and state finances, technology in governance, and acceleration of linear infrastructure projects. Exam relevance: cooperative federalism, Centre–State coordination, public administration and development planning.",
+      "source": "https://www.pib.gov.in/PressReleseDetailm.aspx?PMO=3&PRID=2355187&lang=1&reg=1",
+      "sourceName": "Prime Minister’s Office · Press Information Bureau"
+    },
+    {
+      "id": "ca-india-20261226-veerbaal",
+      "date": "26 December 2026",
+      "category": "India",
+      "title": "Veer Baal Diwas and Pradhan Mantri Rashtriya Bal Puraskar",
+      "body": "The Government of India observes Veer Baal Diwas on 26 December. The Ministry of Women and Child Development announced the national observance and the conferment of the Pradhan Mantri Rashtriya Bal Puraskar; the 2026 release records 22 selected children from 16 States and Union Territories. Exam relevance: national observances, child development and public awards.",
+      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2355190&lang=1&reg=48",
+      "sourceName": "Ministry of Women and Child Development · PIB"
+    },
+    {
+      "id": "ca-jk-20261226-highway",
+      "date": "26 December 2026",
+      "category": "J&K",
+      "title": "Shooting-stone incident disrupts Jammu–Srinagar National Highway",
+      "body": "Akashvani reported a fatal shooting-stone incident near Chamalwas in Banihal along NH-44. Exam relevance: the Pir Panjal corridor, landslide and rockfall hazards, road connectivity and disaster-risk management. This is a developing news report; consult the local administration and traffic police for current road status.",
+      "source": "https://newsonair.gov.in/page/4/?cat=national&id=NN1264",
+      "sourceName": "Akashvani News · 26 December 2026"
+    },
+    {
+      "id": "ca-jk-20261226-weather",
+      "date": "26 December 2026",
+      "category": "J&K",
+      "title": "Severe winter weather prompts travel and safety advisories in Jammu and Kashmir",
+      "body": "Regional reporting on 26 December described heavy snowfall and rain, with authorities urging residents and travellers to follow official safety advisories and avoid unnecessary travel. Exam relevance: western disturbances, winter hazards, transport resilience and disaster preparedness. Check official traffic, meteorological and district-administration advisories before acting on travel information.",
+      "source": "https://www.dailyexcelsior.com/",
+      "sourceName": "Daily Excelsior · regional news"
     }
   ]
 }
