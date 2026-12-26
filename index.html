@@ -270,6 +270,7 @@ input,select,textarea{background:#0a1225;border-color:#344365}
 .student-tile{display:flex;text-decoration:none}
 .student-tile em{font-style:normal;color:#7150d5;font-size:13px;font-weight:800;margin-top:auto}
 .student-tile:focus-visible{outline:3px solid #7951d5;outline-offset:3px}
+.student-direct-nav a{display:flex;align-items:center;justify-content:center;min-width:0;flex:1;padding:12px 5px;color:inherit;text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap}.student-direct-nav a:focus-visible{outline:2px solid #fff;outline-offset:-3px}.account-top{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}
 </style><style>
 /* StudentOne premium visual system — v7 */
 :root{--bg:#f7f7ff;--card:#fff;--ink:#17203d;--mut:#68738d;--line:#e7e6f4;--pri:#6b4eff;--navy:#25145f;--sky:#eeeaff;--ok:#0a9b79;--warn:#b66a13;color-scheme:light}
@@ -385,7 +386,7 @@ input:focus,select:focus,textarea:focus{border-color:#7778ee;box-shadow:0 0 0 4p
 </style>
 </head>
 <body>
-<header class="top"><div class="brand"><div class="mark">S1</div><div><b>StudentOne</b><small>Learn · Prepare · Progress</small></div></div><div class="clock"><span class="live"><i></i>LIVE</span><b id="clk">--:--</b><small id="dt"></small></div><button class="account-top" data-tab="account" aria-label="Student account">◉ <span id="accountLabel">Sign in</span></button></header>
+<header class="top"><div class="brand"><div class="mark">S1</div><div><b>StudentOne</b><small>Learn · Prepare · Progress</small></div></div><div class="clock"><span class="live"><i></i>LIVE</span><b id="clk">--:--</b><small id="dt"></small></div><a class="account-top" href="account.html" aria-label="Student account">◉ <span>Sign in</span></a></header>
 
 <main>
 <section id="v-home" class="view">
@@ -532,7 +533,7 @@ input:focus,select:focus,textarea:focus{border-color:#7778ee;box-shadow:0 0 0 4p
 </section>
 </main>
 <footer class="credit">Developed by <b>Danish Mehr</b></footer>
-<nav class="bot"><button class="on" data-tab="home">Home</button><button data-tab="academics">College</button><button data-tab="coaching">Coaching</button><button data-tab="ai">AI Tutor</button><button data-tab="tools">Tools</button><button data-tab="account">Sign in</button></nav>
+<nav class="bot student-direct-nav"><a href="index.html">Home</a><a href="classes.html">Classes</a><a href="quiz.html">Quiz</a><a href="mock-test.html">Mock</a><a href="jobs.html">Jobs</a><a href="ai.html">AI</a></nav>
 <div class="toast" id="toast" role="status"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
