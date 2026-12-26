@@ -3,16 +3,117 @@
   "notices": [
     {
       "id": "jkssb-13-2026",
-      "title": "Advertisement Notification No. 13 of 2026",
+      "title": "Advertisement Notification No. 13 of 2026 — 409 posts",
       "date": "24 December 2026",
       "category": "Advertisement",
-      "department": "Various departments · UT / Divisional / District cadre",
-      "summary": "JKSSB advertisement covering 409 posts. The post-wise distribution, qualifications, category allocation and conditions must be checked in the official 23-page advertisement.",
+      "department": "11 departments · UT, Divisional and District cadres",
+      "summary": "JKSSB has advertised 409 Junior Assistant / Junior Secretariat Assistant posts across 11 departments. The notification sets out department-wise vacancies, eligibility, age criteria, application fee and selection procedure.",
+      "details": "Online applications: 5 January 2027 to 3 February 2027. Essential qualification reported in the advertisement: graduation from a recognised university and typing speed of 35 words per minute. The selection process includes an OMR written examination, a typing skill test and document verification. Candidates must use the official advertisement to verify category-specific age limits, post-wise allocation, typing accuracy and all conditions before applying.",
       "pdf": "https://jkssb.nic.in/Pdf/ADVT_13OF2026_24122026.pdf",
-      "source": "https://www.jkssb.nic.in/Advertisement.html",
-      "sourceName": "JKSSB official Advertisement page",
+      "source": "https://jkssb.nic.in/Whatsnew.html",
+      "sourceName": "JKSSB official What's New page",
+      "apply": "https://www.jkssb.nic.in/"
+    },
+    {
+      "id": "jkssb-calendar-2027",
+      "title": "JKSSB Annual Examination Calendar 2027",
+      "date": "24 December 2026",
+      "category": "Exam / Answer key",
+      "department": "JKSSB · Recruitment examinations",
+      "summary": "The Board has issued its tentative annual calendar for OMR examinations, skill tests, PET and PST for various non-gazetted posts. Exact date-wise schedules will be notified separately.",
+      "details": "Candidates should treat this as a tentative planning calendar, not an individual admit-card or confirmed examination date. Monitor the Board's official What's New page for post-specific schedules and changes.",
+      "pdf": "https://jkssb.nic.in/Pdf/Annual_Calendar_2027_24122026.pdf",
+      "source": "https://jkssb.nic.in/Whatsnew.html",
+      "sourceName": "JKSSB official What's New page",
+      "apply": "https://www.jkssb.nic.in/"
+    },
+    {
+      "id": "jkssb-si-telecom-answerkey",
+      "title": "Provisional Answer Key — Sub-Inspector (Telecommunication)",
+      "date": "23 December 2026",
+      "category": "Exam / Answer key",
+      "department": "Home Department · Advertisement No. 11 of 2025",
+      "summary": "JKSSB published the provisional answer key for the OMR examination held on 23 December 2026, with separate answer series A, B, C and D.",
+      "details": "Objections were to be submitted in hard copy with documentary evidence and the prescribed fee of ₹200 per question, during the three working days beginning 24 December 2026, between 11:00 AM and 5:00 PM. The notice specifies the submission locations in Jammu and Srinagar. Check the official PDF for the complete procedure and applicable deadline.",
+      "pdf": "https://jkssb.nic.in/Pdf/Provisional_Answer_key_23122026.pdf",
+      "source": "https://jkssb.nic.in/Whatsnew.html",
+      "sourceName": "JKSSB official What's New page",
+      "apply": "https://www.jkssb.nic.in/"
+    },
+    {
+      "id": "jkssb-warder-288",
+      "title": "Warder Recruitment — Online applications reopened for 288 posts",
+      "date": "23 December 2026",
+      "category": "Advertisement",
+      "department": "Home Department · Advertisement No. 05 of 2026",
+      "summary": "JKSSB issued fresh instructions for online applications for 288 Warder posts following vacation of interim directions by the Central Administrative Tribunal, Jammu.",
+      "details": "Fresh application window: 24 December 2026 to 22 January 2027. The Board's notice directs eligible candidates to apply through the official online portal. Consult the original advertisement and current notice for the precise educational and other eligibility requirements.",
+      "pdf": "https://jkssb.nic.in/Pdf/Online_Applications_Warder_23122026.pdf",
+      "source": "https://jkssb.nic.in/Whatsnew.html",
+      "sourceName": "JKSSB official What's New page",
+      "apply": "https://www.jkssb.nic.in/"
+    },
+    {
+      "id": "jkssb-telecom-postponement",
+      "title": "Constable (Telecommunication) OMR examination — postponement / rescheduling notice",
+      "date": "December 2026",
+      "category": "Exam / Answer key",
+      "department": "Home Department · Advertisement No. 15 of 2025",
+      "summary": "JKSSB's official What's New page lists a notice concerning postponement and rescheduling of the OMR examination for Constable (Telecommunication).",
+      "details": "The revised examination date should be taken only from the Board's notice and subsequent admit-card instructions. This feed entry intentionally links to the official notice index because a directly verified PDF URL was not available during this update.",
+      "source": "https://jkssb.nic.in/Whatsnew.html",
+      "sourceName": "JKSSB official What's New page",
+      "apply": "https://www.jkssb.nic.in/"
+    },
+    {
+      "id": "jkssb-female-mphw-dv",
+      "title": "Document Verification — Female MPHW / Male Multi-Purpose Health Worker",
+      "date": "December 2026",
+      "category": "Other updates",
+      "department": "Health and Medical Education Department",
+      "summary": "JKSSB's official What's New page lists document verification for candidates falling within the consideration zone on 1, 4 and 5 January 2027.",
+      "details": "Candidates should verify their name, schedule, required documents and venue against the official Board notice before attending.",
+      "source": "https://jkssb.nic.in/Whatsnew.html",
+      "sourceName": "JKSSB official What's New page",
       "apply": "https://www.jkssb.nic.in/"
     }
   ],
-  "current": []
+  "current": [
+    {
+      "id": "ca-20261226-snow",
+      "date": "25–26 December 2026",
+      "category": "J&K",
+      "title": "Snowfall affects rail operations in Kashmir",
+      "body": "Reports on 25 December described snowfall-related disruption to train services in the Kashmir Valley, including partial cancellation of two services. Exam relevance: winter transport resilience, the Banihal–Baramulla rail corridor and the effect of severe weather on public infrastructure. Service status is operationally time-sensitive; passengers should verify current updates with railway authorities.",
+      "source": "https://jkadworld.com/",
+      "sourceName": "JKUpdates / JKAdworld · regional news"
+    },
+    {
+      "id": "ca-20261225-dal",
+      "date": "25 December 2026",
+      "category": "J&K",
+      "title": "Fire reported among houseboats and huts near Dal Lake",
+      "body": "Regional reporting described a major fire affecting houseboats and huts near Dal Lake's Ghat No. 10. Exam relevance: Dal Lake, Srinagar's lake-based tourism economy, fire safety in floating structures and emergency response in dense waterfront settlements. This is a reported incident; consult official authorities for confirmed damage and investigation findings.",
+      "source": "https://jkadworld.com/",
+      "sourceName": "JKUpdates / JKAdworld · regional news"
+    },
+    {
+      "id": "ca-20261224-calendar",
+      "date": "24 December 2026",
+      "category": "J&K",
+      "title": "JKSSB issues tentative Annual Examination Calendar 2027",
+      "body": "The Jammu and Kashmir Services Selection Board issued a tentative calendar covering OMR-based written examinations, skill tests, Physical Endurance Tests and Physical Standards Tests for various non-gazetted posts. The Board states that exact date-wise schedules will be issued separately. Candidates should use the calendar for broad planning and rely on subsequent official notices for confirmed dates.",
+      "source": "https://jkssb.nic.in/Pdf/Annual_Calendar_2027_24122026.pdf",
+      "sourceName": "JKSSB · Annual Examination Calendar 2027"
+    },
+    {
+      "id": "ca-20261224-juniorassistant",
+      "date": "24 December 2026",
+      "category": "J&K",
+      "title": "JKSSB advertises 409 Junior Assistant / Junior Secretariat Assistant posts",
+      "body": "Advertisement Notification No. 13 of 2026 covers 409 posts across 11 departments and UT, Divisional and District cadres. The advertised application window is 5 January to 3 February 2027. Candidates should read the official notification for post-wise eligibility, category allocation, age limits and selection conditions.",
+      "source": "https://jkssb.nic.in/Pdf/ADVT_13OF2026_24122026.pdf",
+      "sourceName": "JKSSB · Advertisement Notification No. 13 of 2026"
+    }
+  ]
 }
