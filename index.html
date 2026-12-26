@@ -1220,7 +1220,7 @@ $("#notifySearch").addEventListener("input",renderOfficial);$("#paperSearch").ad
 
 </script>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
 <script>
 /* StudentOne command-centre enhancement. No credentials or private keys belong in this file. */
 (function(){
@@ -1427,7 +1427,7 @@ $("#compressPdf")?.addEventListener("click",async()=>{
  if(!window.PDFLib||!window.pdfjsLib){status.textContent="PDF libraries could not load. Check your connection and retry.";return}
  const target=(+$("#pdfTarget")?.value||1024)*1024;status.textContent="Compressing locally. Large documents may take time…";
  try{
-  pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
   const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
   let output=null,chosenScale=1,chosenQuality=.62;
   for(const scale of [1,.82,.65,.5]){
