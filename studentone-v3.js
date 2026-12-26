@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(
 let S=JSON.parse(localStorage.getItem(K)||'{"done":{},"notes":{},"cards":[],"checks":{},"goal":120}');const save=()=>localStorage.setItem(K,JSON.stringify(S));
 const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function go(v){$$(".view").forEach(x=>x.hidden=x.id!=="view-"+v);$$("[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===v));$("#mobileMenu").classList.remove("open");window.scrollTo(0,0)}
-$$("[data-view]").forEach(x=>x.onclick=()=>go(x.dataset.view));$("#menuToggle").onclick=()=>$("#mobileMenu").classList.toggle("open");
+$("[data-view]").forEach(x=>x.onclick=()=>go(x.dataset.view));$("[data-chapter-tab]").forEach(x=>x.onclick=()=>{$(".chapter-tab").forEach(y=>y.hidden=true);$("#tab"+x.dataset.chapterTab).hidden=false;});$("#menuToggle").onclick=()=>$("#mobileMenu").classList.toggle("open");
 function tick(){ $("#clock").textContent="IST · "+new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(new Date())}tick();setInterval(tick,1000);
 const urgent=[["JKSSB","Latest advertisements","https://jkssb.nic.in/"],["JKPSC","Recruitment notices","https://jkpsc.nic.in/"],["JKBOSE","Datesheets and results","https://jkbose.nic.in/"],["Scholarships","National Scholarship Portal","https://scholarships.gov.in/"]];$("#urgent").innerHTML=urgent.map(x=>'<a class="card" href="'+x[2]+'" target="_blank"><b>'+x[0]+'</b><span>'+x[1]+' ↗</span></a>').join("");
 const classes=Array.from({length:12},(_,i)=>i+1);$("#classNo").innerHTML=classes.map(x=>'<option value="'+x+'">Class '+x+'</option>').join("");
