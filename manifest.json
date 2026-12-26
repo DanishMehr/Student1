@@ -1,0 +1,11 @@
+{
+  "name": "StudentOne — Student Success Platform",
+  "short_name": "StudentOne",
+  "description": "Student learning and exam preparation platform by Danish Mehr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#172554",
+  "icons": []
+}
